@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Town</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" id="logo">Blog<span>Town</span></a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" id="nav-home">Home</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Contact</a>
+                <button class="btn-create-nav hidden" id="nav-create"><i class="fa-solid fa-pen-to-square"></i> Create Blog</button>
+            </div>
+            <div class="nav-right">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search blogs...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                
+                <!-- Auth Buttons for Guests -->
+                <div class="auth-buttons" id="auth-buttons">
+                    <button class="btn-text" id="nav-login">Login</button>
+                    <button class="btn-primary btn-sm" id="nav-signup">Sign Up</button>
+                </div>
+
+                <!-- User Profile for Logged In Users -->
+                <div class="user-profile hidden" id="user-profile">
+                    <div class="avatar-sm" id="user-avatar">U</div>
+                    <span id="user-greeting">Hi, User</span>
+                    <button class="btn-text" id="nav-logout" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Views will be injected here via JS -->
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Blog<span>Town</span></div>
+            <p>Your favorite place for discovering stories, thinking, and expertise.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Blog Town. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Template for Home View -->
+    <template id="home-view-template">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Welcome to Blog Town</h1>
+                <p>Dive into our beautiful collection of articles spanning technology, design, lifestyle, travel, and more.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="categories-filter" id="categories-container">
+                <!-- Categories injected here -->
+            </div>
+            
+            <div class="blog-grid" id="blog-grid">
+                <!-- Blog cards injected here -->
+            </div>
+            
+            <div class="no-results" id="no-results" style="display: none;">
+                <i class="fa-regular fa-face-frown-open"></i>
+                <h2>No blogs found</h2>
+                <p>Try adjusting your search or category filter.</p>
+            </div>
+        </section>
+    </template>
+
+    <!-- Template for Single Post View -->
+    <template id="single-post-template">
+        <article class="single-post">
+            <div class="post-actions-top">
+                <button class="back-btn" id="back-to-home"><i class="fa-solid fa-arrow-left"></i> Back to Articles</button>
+                <div class="owner-actions hidden" id="owner-actions">
+                    <button class="btn-edit" id="edit-post-btn"><i class="fa-solid fa-pen"></i> Edit</button>
+                    <button class="btn-delete" id="delete-post-btn"><i class="fa-solid fa-trash"></i> Delete</button>
+                </div>
+            </div>
+            <div class="post-header">
+                <div class="post-meta">
+                    <span class="post-category" id="sp-category"></span>
+                    <span class="post-date" id="sp-date"></span>
+                    <span class="post-read-time" id="sp-read-time"></span>
+                </div>
+                <h1 class="post-title" id="sp-title"></h1>
+                <div class="post-author">
+                    <img src="" alt="Author" id="sp-author-img">
+                    <div class="author-info">
+                        <span class="author-name" id="sp-author-name"></span>
+                        <span class="author-role" id="sp-author-role"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="post-cover">
+                <img src="" alt="Cover" id="sp-cover-img">
+            </div>
+            <div class="post-content" id="sp-content">
+                <!-- Content injected here -->
+            </div>
+
+            <hr class="divider">
+
+            <section class="comments-section">
+                <h3>Comments (<span id="comment-count">0</span>)</h3>
+                
+                <form class="comment-form" id="comment-form">
+                    <div class="form-group">
+                        <input type="text" id="comment-name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="comment-text" placeholder="Share your thoughts..." rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Post Comment</button>
+                </form>
+
+                <div class="comments-list" id="comments-list">
+                    <!-- Comments injected here -->
+                </div>
+            </section>
+        </article>
+    </template>
+
+    <!-- Create/Edit Blog Modal -->
+    <div class="modal-overlay" id="blog-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Create New Blog</h2>
+                <button class="close-modal" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="create-blog-form">
+                <input type="hidden" id="edit-post-id">
+                <div class="form-group">
+                    <label for="post-title">Blog Title</label>
+                    <input type="text" id="post-title" placeholder="Enter a catchy title..." required>
+                </div>
+                <div class="form-group">
+                    <label for="post-category">Category</label>
+                    <select id="post-category" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Design">Design</option>
+                        <option value="Lifestyle">Lifestyle</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Cover Image</label>
+                    <div class="image-upload-container" id="image-upload-container">
+                        <input type="file" id="post-image" accept="image/*" class="file-input">
+                        <div class="upload-placeholder" id="upload-placeholder">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p>Click to upload an image</p>
+                            <span>PNG, JPG, WEBP up to 5MB</span>
+                        </div>
+                        <img src="" alt="Preview" id="image-preview" class="image-preview hidden">
+                        <button type="button" class="remove-image hidden" id="remove-image"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="post-content">Content (HTML allowed)</label>
+                    <textarea id="post-content" placeholder="Write your amazing story here. You can use <p> and <h2> tags for formatting..." rows="8" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancel-modal">Cancel</button>
+                    <button type="submit" class="btn-primary" id="save-post-btn">Publish Blog</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Authentication Modal (Login / Signup) -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content auth-modal-content">
+            <div class="modal-header">
+                <h2 id="auth-modal-title">Welcome Back</h2>
+                <button class="close-modal" id="close-auth-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Login</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="switch-to-signup">Sign up</a></p>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form" class="hidden">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Create Account</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="switch-to-login">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
