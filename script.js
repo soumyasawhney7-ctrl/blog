@@ -1,5 +1,4 @@
-// Initial Dummy Data
-const defaultBlogs = [
+ const defaultBlogs = [
     {
         id: 1,
         title: "The Magic of Pink Aesthetics in Design",
@@ -162,7 +161,7 @@ let currentUser = JSON.parse(localStorage.getItem('blogtown_current_user')) || n
 
 // App State
 const state = {
-    currentView: 'home', // 'home' | 'post'
+    currentView: 'home', // 'home' | 'post' | 'about'
     currentPostId: null,
     searchQuery: '',
     activeCategory: 'All',
@@ -176,6 +175,8 @@ const postTemplate = document.getElementById('single-post-template');
 const searchInput = document.getElementById('search-input');
 const logo = document.getElementById('logo');
 const navHome = document.getElementById('nav-home');
+const navAbout = document.getElementById('nav-about');
+const aboutTemplate = document.getElementById('about-view-template');
 
 // Auth DOM Elements
 const authButtons = document.getElementById('auth-buttons');
@@ -249,6 +250,11 @@ function setupEventListeners() {
         e.preventDefault();
         navigateToHome();
     });
+
+    navAbout.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToAbout();
+    });
 }
 
 function navigateToHome() {
@@ -257,8 +263,26 @@ function navigateToHome() {
     state.searchQuery = '';
     searchInput.value = '';
     state.activeCategory = 'All';
+    updateActiveNavLink('nav-home');
     renderView();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navigateToAbout() {
+    state.currentView = 'about';
+    state.currentPostId = null;
+    updateActiveNavLink('nav-about');
+    renderView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateActiveNavLink(activeId) {
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.id === activeId) {
+            link.classList.add('active');
+        }
+    });
 }
 
 // Router/Renderer
@@ -274,6 +298,9 @@ function renderView() {
         const postNode = postTemplate.content.cloneNode(true);
         mainContent.appendChild(postNode);
         renderSinglePost(state.currentPostId);
+    } else if (state.currentView === 'about') {
+        const aboutNode = aboutTemplate.content.cloneNode(true);
+        mainContent.appendChild(aboutNode);
     }
 }
 

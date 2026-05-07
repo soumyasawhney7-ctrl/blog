@@ -1,5 +1,6 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,22 +9,23 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <nav class="navbar">
         <div class="nav-container">
             <a href="#" class="logo" id="logo">Blog<span>Town</span></a>
             <div class="nav-links">
                 <a href="#" class="nav-link active" id="nav-home">Home</a>
-                <a href="#" class="nav-link">About</a>
-                <a href="#" class="nav-link">Contact</a>
-                <button class="btn-create-nav hidden" id="nav-create"><i class="fa-solid fa-pen-to-square"></i> Create Blog</button>
+                <a href="#" class="nav-link" id="nav-about">About</a>
+                <button class="btn-create-nav hidden" id="nav-create"><i class="fa-solid fa-pen-to-square"></i> Create
+                    Blog</button>
             </div>
             <div class="nav-right">
                 <div class="search-bar">
                     <input type="text" id="search-input" placeholder="Search blogs...">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
-                
+
                 <!-- Auth Buttons for Guests -->
                 <div class="auth-buttons" id="auth-buttons">
                     <button class="btn-text" id="nav-login">Login</button>
@@ -34,7 +36,8 @@
                 <div class="user-profile hidden" id="user-profile">
                     <div class="avatar-sm" id="user-avatar">U</div>
                     <span id="user-greeting">Hi, User</span>
-                    <button class="btn-text" id="nav-logout" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+                    <button class="btn-text" id="nav-logout" title="Logout"><i
+                            class="fa-solid fa-right-from-bracket"></i></button>
                 </div>
 
                 <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
@@ -66,7 +69,8 @@
         <section class="hero">
             <div class="hero-text">
                 <h1>Welcome to Blog Town</h1>
-                <p>Dive into our beautiful collection of articles spanning technology, design, lifestyle, travel, and more.</p>
+                <p>Dive into our beautiful collection of articles spanning technology, design, lifestyle, travel, and
+                    more.</p>
             </div>
         </section>
 
@@ -74,11 +78,11 @@
             <div class="categories-filter" id="categories-container">
                 <!-- Categories injected here -->
             </div>
-            
+
             <div class="blog-grid" id="blog-grid">
                 <!-- Blog cards injected here -->
             </div>
-            
+
             <div class="no-results" id="no-results" style="display: none;">
                 <i class="fa-regular fa-face-frown-open"></i>
                 <h2>No blogs found</h2>
@@ -91,7 +95,8 @@
     <template id="single-post-template">
         <article class="single-post">
             <div class="post-actions-top">
-                <button class="back-btn" id="back-to-home"><i class="fa-solid fa-arrow-left"></i> Back to Articles</button>
+                <button class="back-btn" id="back-to-home"><i class="fa-solid fa-arrow-left"></i> Back to
+                    Articles</button>
                 <div class="owner-actions hidden" id="owner-actions">
                     <button class="btn-edit" id="edit-post-btn"><i class="fa-solid fa-pen"></i> Edit</button>
                     <button class="btn-delete" id="delete-post-btn"><i class="fa-solid fa-trash"></i> Delete</button>
@@ -123,7 +128,7 @@
 
             <section class="comments-section">
                 <h3>Comments (<span id="comment-count">0</span>)</h3>
-                
+
                 <form class="comment-form" id="comment-form">
                     <div class="form-group">
                         <input type="text" id="comment-name" placeholder="Your Name" required>
@@ -175,12 +180,15 @@
                             <span>PNG, JPG, WEBP up to 5MB</span>
                         </div>
                         <img src="" alt="Preview" id="image-preview" class="image-preview hidden">
-                        <button type="button" class="remove-image hidden" id="remove-image"><i class="fa-solid fa-trash"></i></button>
+                        <button type="button" class="remove-image hidden" id="remove-image"><i
+                                class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="post-content">Content (HTML allowed)</label>
-                    <textarea id="post-content" placeholder="Write your amazing story here. You can use <p> and <h2> tags for formatting..." rows="8" required></textarea>
+                    <textarea id="post-content"
+                        placeholder="Write your amazing story here. You can use <p> and <h2> tags for formatting..."
+                        rows="8" required></textarea>
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn-secondary" id="cancel-modal">Cancel</button>
@@ -197,7 +205,7 @@
                 <h2 id="auth-modal-title">Welcome Back</h2>
                 <button class="close-modal" id="close-auth-modal"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            
+
             <!-- Login Form -->
             <form id="login-form">
                 <div class="form-group">
@@ -232,6 +240,44 @@
         </div>
     </div>
 
+    <template id="about-view-template">
+        <div class="about-page">
+            <div class="about-container">
+                <div class="about-card">
+                    <div class="about-card-inner">
+                        <div class="about-image-side">
+                            <div class="developer-avatar">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                        </div>
+                        <div class="about-info-side">
+                            <h2 class="dev-name">Soumya Sawhney</h2>
+                            <div class="dev-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Section</span>
+                                    <span class="detail-value">D1</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Department</span>
+                                    <span class="detail-value">B.E.CSE</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Roll no</span>
+                                    <span class="detail-value">2511981240</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">University</span>
+                                    <span class="detail-value">Chitkara University</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
     <script src="script.js"></script>
 </body>
+
 </html>
